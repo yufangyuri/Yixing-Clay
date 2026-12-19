@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 1,
+  "editable": true,
+  "confirmationRequired": [
+    "grinder",
+    "filter",
+    "pump"
+  ],
+  "source": "assets/brewer.glb",
+  "groups": [
+    {
+      "id": "grinder",
+      "labelZh": "进料与冲煮核心",
+      "labelEn": "Hopper & brew core",
+      "nodeIndices": [
+        0
+      ],
+      "nodeNames": [
+        "柱体"
+      ],
+      "confidence": "provisional",
+      "reason": "One mesh spans top hopper and central cylinder. No separate grinder mechanism identifiable.",
+      "bounds": {
+        "min": [
+          -0.4121758847159711,
+          5.520148928670764,
+          -1.0732054157066955
+        ],
+        "max": [
+          1.733885040752348,
+          9.450300043061816,
+          1.0725057957210922
+        ],
+        "center": [
+          0.6608545780181885,
+          7.48522448586629,
+          -0.0003498099928016529
+        ]
+      }
+    },
+    {
+      "id": "filter",
+      "labelZh": "滤篮与密封环",
+      "labelEn": "Filter & seal assembly",
+      "nodeIndices": [
+        1,
+        4,
+        6
+      ],
+      "nodeNames": [
+        "柱体.001",
+        "环体.001",
+        "圆环.001"
+      ],
+      "confidence": "provisional",
+      "reason": "Brown collars on brew axis. Uses Material.003, not purple clay. Designer confirmation needed.",
+      "bounds": {
+        "min": [
+          -0.28554201126098633,
+          4.759703985895952,
+          -0.9408968687057495
+        ],
+        "max": [
+          1.599494674819674,
+          6.33722069894085,
+          0.9408968687057495
+        ],
+        "center": [
+          0.6569763317793438,
+          5.548462342418401,
+          0
+        ]
+      }
+    },
+    {
+      "id": "reservoir",
+      "labelZh": "储水单元",
+      "labelEn": "Water reservoir",
+      "nodeIndices": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        29
+      ],
+      "nodeNames": [
+        "立方体.007",
+        "立方体.010",
+        "立方体.011",
+        "立方体.009",
+        "立方体.002",
+        "立方体.017"
+      ],
+      "confidence": "medium",
+      "reason": "Node18 uses material 水 inside shell29. Handle nodes14–17 adjacent. Exact shell boundary inferred.",
+      "bounds": {
+        "min": [
+          -4.335030913352966,
+          0.007380247116088867,
+          -2.0200475603342056
+        ],
+        "max": [
+          -0.979347825050354,
+          5.773666143417358,
+          2.0949632937547307
+        ],
+        "center": [
+          -2.65718936920166,
+          2.8905231952667236,
+          0.03745786671026252
+        ]
+      }
+    },
+    {
+      "id": "controls",
+      "labelZh": "前部控制组件",
+      "labelEn": "Front controls",
+      "nodeIndices": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "nodeNames": [
+        "柱体.005",
+        "柱体.006",
+        "柱体.011",
+        "柱体.012",
+        "柱体.013",
+        "柱体.014",
+        "圆环.002",
+        "数字30",
+        "摄氏度",
+        "茶叶",
+        "茶叶.001",
+        "茶叶.002",
+        "茶叶.003",
+        "茶叶.004",
+        "茶叶.005"
+      ],
+      "confidence": "high",
+      "reason": "Six buttons, temperature and icon decals face +X. Backing is coupled to upper shell node9.",
+      "bounds": {
+        "min": [
+          2.101263999938965,
+          6.7083032636883235,
+          -1.2346959665825636
+        ],
+        "max": [
+          2.2835265521695236,
+          7.961951524019241,
+          1.1690604046395094
+        ],
+        "center": [
+          2.1923952760542442,
+          7.335127393853782,
+          -0.0328177809715271
+        ]
+      }
+    },
+    {
+      "id": "outlet",
+      "labelZh": "出液与手柄组件",
+      "labelEn": "Outlet & handle assembly",
+      "nodeIndices": [
+        2,
+        3,
+        12,
+        21
+      ],
+      "nodeNames": [
+        "圆环",
+        "柱体.004",
+        "柱体.010",
+        "球体"
+      ],
+      "confidence": "medium",
+      "reason": "Lower bowl, nozzle and side handle beneath brew axis. Cleaning-port function unconfirmed.",
+      "bounds": {
+        "min": [
+          -0.11655946074306556,
+          3.7603809883678494,
+          -0.7701181862299074
+        ],
+        "max": [
+          2.610515992788052,
+          5.63293583046252,
+          0.763385764120929
+        ],
+        "center": [
+          1.2469782660224933,
+          4.696658409415185,
+          -0.0033662110544891988
+        ]
+      }
+    },
+    {
+      "id": "housing",
+      "labelZh": "外壳与底座",
+      "labelEn": "Housing & base",
+      "nodeIndices": [
+        5,
+        7,
+        8,
+        9,
+        13,
+        30,
+        31
+      ],
+      "nodeNames": [
+        "平面",
+        "立方体",
+        "柱体.002",
+        "立方体.005",
+        "立方体.001",
+        "柱体.003",
+        "圆环.003"
+      ],
+      "confidence": "high",
+      "reason": "Platform, drip tray/grid, upper cover, white structure and rear knob.",
+      "bounds": {
+        "min": [
+          -6.9530579920834725,
+          -1.2912724018096924,
+          -2.9971099298636403
+        ],
+        "max": [
+          4.890113089146382,
+          8.63672717821089,
+          3.0074071466729038
+        ],
+        "center": [
+          -1.0314724514685452,
+          3.672727388200599,
+          0.005148608404631716
+        ]
+      }
+    },
+    {
+      "id": "cup",
+      "labelZh": "杯与杯碟",
+      "labelEn": "Cup & saucer",
+      "nodeIndices": [
+        10,
+        11
+      ],
+      "nodeNames": [
+        "柱体.008",
+        "柱体.009"
+      ],
+      "confidence": "high",
+      "reason": "Clearly visible cup and saucer below outlet. Only meshes using material purple clay.",
+      "bounds": {
+        "min": [
+          -0.48807318446434067,
+          1.652073711775861,
+          -1.034888862941628
+        ],
+        "max": [
+          1.6066369557122044,
+          2.5771162807941437,
+          1.0598212772349171
+        ],
+        "center": [
+          0.5592818856239319,
+          2.1145949962850024,
+          0.012466207146644592
+        ]
+      }
+    },
+    {
+      "id": "pump",
+      "labelZh": "水泵与内部组件（待指定）",
+      "labelEn": "Pump & internals (unassigned)",
+      "nodeIndices": [],
+      "nodeNames": [],
+      "confidence": "unassigned",
+      "reason": "No identifiable separate pump, tube circuit or grinder internals."
+    }
+  ],
+  "unassignedEmptyNodeIndices": [
+    19,
+    20
+  ]
+}

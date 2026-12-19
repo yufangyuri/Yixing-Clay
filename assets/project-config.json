@@ -1,0 +1,780 @@
+{
+  "version": 1,
+  "titleZh": "紫砂自动萃取机",
+  "titleEn": "Yixing Automatic Coffee Brewer",
+  "subtitleZh": "以泥为器，以科技重塑日常。",
+  "subtitleEn": "A contemporary ritual of coffee and clay.",
+  "modelFingerprint": "f544eafcfee4911c0dd118b8a94679ee38cb95d7136891fb67e2f8d69b6e05a6",
+  "groups": [
+    {
+      "id": "grinder",
+      "nameZh": "研磨器",
+      "nameEn": "Removable grinder",
+      "descriptionZh": "可拆卸进料模块，支持茶叶与茶粉的使用切换。",
+      "descriptionEn": "A removable feed module for switching between leaves and ground ingredients.",
+      "vector": [
+        0,
+        5.8,
+        0
+      ],
+      "labelOffset": [
+        -80,
+        -70
+      ],
+      "confidence": "provisional",
+      "sourceNote": "One mesh spans top hopper and central cylinder. No separate grinder mechanism identifiable.",
+      "visible": true,
+      "order": 0,
+      "labelVisible": true
+    },
+    {
+      "id": "filter",
+      "nameZh": "紫砂茶篮",
+      "nameEn": "Yixing filter basket",
+      "descriptionZh": "双孔茶篮结构，以紫砂的保温透气特性承接冲煮。",
+      "descriptionEn": "A dual-aperture basket explores the thermal and breathable qualities of Yixing clay.",
+      "vector": [
+        2.4,
+        2.8,
+        0
+      ],
+      "labelOffset": [
+        -145,
+        10
+      ],
+      "confidence": "provisional",
+      "sourceNote": "Brown collars on brew axis. Uses Material.003, not purple clay. Designer confirmation needed.",
+      "visible": true,
+      "order": 1,
+      "labelVisible": true
+    },
+    {
+      "id": "reservoir",
+      "nameZh": "储水箱",
+      "nameEn": "Water reservoir",
+      "descriptionZh": "储水与补水模块，连接冲煮水路。",
+      "descriptionEn": "The water-storage unit connects to the brewing water path.",
+      "vector": [
+        -6.2,
+        0.6,
+        -1.4
+      ],
+      "labelOffset": [
+        -115,
+        60
+      ],
+      "confidence": "medium",
+      "sourceNote": "Node18 uses material 水 inside shell29. Handle nodes14–17 adjacent. Exact shell boundary inferred.",
+      "visible": true,
+      "order": 2,
+      "labelVisible": true
+    },
+    {
+      "id": "controls",
+      "nameZh": "控制面板",
+      "nameEn": "Control panel",
+      "descriptionZh": "温控按键与六种茶型选择，集中在正面界面。",
+      "descriptionEn": "Temperature controls and six tea selections are brought together on the front face.",
+      "vector": [
+        5.2,
+        0.5,
+        2
+      ],
+      "labelOffset": [
+        110,
+        -45
+      ],
+      "confidence": "high",
+      "sourceNote": "Six buttons, temperature and icon decals face +X. Backing is coupled to upper shell node9.",
+      "visible": true,
+      "order": 3,
+      "labelVisible": true
+    },
+    {
+      "id": "outlet",
+      "nameZh": "出水与排渣口",
+      "nameEn": "Brew outlet & cleaning port",
+      "descriptionZh": "出液、手柄与清洁模块，构成服务和维护界面。",
+      "descriptionEn": "The outlet, handle and cleaning interface support serving and maintenance.",
+      "vector": [
+        3.2,
+        -1.4,
+        1
+      ],
+      "labelOffset": [
+        120,
+        45
+      ],
+      "confidence": "medium",
+      "sourceNote": "Lower bowl, nozzle and side handle beneath brew axis. Cleaning-port function unconfirmed.",
+      "visible": true,
+      "order": 4,
+      "labelVisible": true
+    },
+    {
+      "id": "housing",
+      "nameZh": "外壳与底座",
+      "nameEn": "Housing & base",
+      "descriptionZh": "围合内部结构，并为冲煮和接杯提供稳定支撑。",
+      "descriptionEn": "The enclosure and base support the brewing assembly and cup.",
+      "vector": [
+        -1.7,
+        1,
+        3.7
+      ],
+      "labelOffset": [
+        -160,
+        -20
+      ],
+      "confidence": "high",
+      "sourceNote": "Platform, drip tray/grid, upper cover, white structure and rear knob.",
+      "visible": true,
+      "order": 5,
+      "labelVisible": true
+    },
+    {
+      "id": "cup",
+      "nameZh": "杯与杯碟",
+      "nameEn": "Cup & saucer",
+      "descriptionZh": "接杯区将产品结构与日常饮用动作连接起来。",
+      "descriptionEn": "The serving area connects the mechanism to the everyday drinking ritual.",
+      "vector": [
+        1,
+        -2.2,
+        2.8
+      ],
+      "labelOffset": [
+        60,
+        85
+      ],
+      "confidence": "high",
+      "sourceNote": "Clearly visible cup and saucer below outlet. Only meshes using material purple clay.",
+      "visible": true,
+      "order": 6,
+      "labelVisible": true
+    },
+    {
+      "id": "pump",
+      "nameZh": "水泵与内部组件",
+      "nameEn": "Pump & internals",
+      "descriptionZh": "可在编辑模式中绑定新增或独立的内部部件。",
+      "descriptionEn": "Bind additional or separated internal components in the editor.",
+      "vector": [
+        -4,
+        3,
+        -3
+      ],
+      "labelOffset": [
+        -120,
+        -40
+      ],
+      "confidence": "unassigned",
+      "sourceNote": "No identifiable separate pump, tube circuit or grinder internals.",
+      "visible": true,
+      "order": 7,
+      "labelVisible": true
+    }
+  ],
+  "parts": {
+    "0": {
+      "nodeIndex": 0,
+      "sourceName": "柱体",
+      "nameZh": "柱体",
+      "nameEn": "Part 01",
+      "groupId": "grinder",
+      "vector": null,
+      "visible": true,
+      "materialRole": "original",
+      "showLabel": false,
+      "labelOffset": [
+        0,
+        0
+      ]
+    },
+    "1": {
+      "nodeIndex": 1,
+      "sourceName": "柱体.001",
+      "nameZh": "柱体.001",
+      "nameEn": "Part 02",
+      "groupId": "filter",
+      "vector": null,
+      "visible": true,
+      "materialRole": "original",
+      "showLabel": false,
+      "labelOffset": [
+        0,
+        0
+      ]
+    },
+    "2": {
+      "nodeIndex": 2,
+      "sourceName": "圆环",
+      "nameZh": "圆环",
+      "nameEn": "Part 03",
+      "groupId": "outlet",
+      "vector": null,
+      "visible": true,
+      "materialRole": "original",
+      "showLabel": false,
+      "labelOffset": [
+        0,
+        0
+      ]
+    },
+    "3": {
+      "nodeIndex": 3,
+      "sourceName": "柱体.004",
+      "nameZh": "柱体.004",
+      "nameEn": "Part 04",
+      "groupId": "outlet",
+      "vector": null,
+      "visible": true,
+      "materialRole": "original",
+      "showLabel": false,
+      "labelOffset": [
+        0,
+        0
+      ]
+    },
+    "4": {
+      "nodeIndex": 4,
+      "sourceName": "环体.001",
+      "nameZh": "环体.001",
+      "nameEn": "Part 05",
+      "groupId": "filter",
+      "vector": null,
+      "visible": true,
+      "materialRole": "original",
+      "showLabel": false,
+      "labelOffset": [
+        0,
+        0
+      ]
+    },
+    "5": {
+      "nodeIndex": 5,
+      "sourceName": "平面",
+      "nameZh": "平面",
+      "nameEn": "Part 06",
+      "groupId": "housing",
+      "vector": null,
+      "visible": true,
+      "materialRole": "original",
+      "showLabel": false,
+      "labelOffset": [
+        0,
+        0
+      ]
+    },
+    "6": {
+      "nodeIndex": 6,
+      "sourceName": "圆环.001",
+      "nameZh": "圆环.001",
+      "nameEn": "Part 07",
+      "groupId": "filter",
+      "vector": null,
+      "visible": true,
+      "materialRole": "original",
+      "showLabel": false,
+      "labelOffset": [
+        0,
+        0
+      ]
+    },
+    "7": {
+      "nodeIndex": 7,
+      "sourceName": "立方体",
+      "nameZh": "立方体",
+      "nameEn": "Part 08",
+      "groupId": "housing",
+      "vector": null,
+      "visible": true,
+      "materialRole": "original",
+      "showLabel": false,
+      "labelOffset": [
+        0,
+        0
+      ]
+    },
+    "8": {
+      "nodeIndex": 8,
+      "sourceName": "柱体.002",
+      "nameZh": "柱体.002",
+      "nameEn": "Part 09",
+      "groupId": "housing",
+      "vector": null,
+      "visible": true,
+      "materialRole": "original",
+      "showLabel": false,
+      "labelOffset": [
+        0,
+        0
+      ]
+    },
+    "9": {
+      "nodeIndex": 9,
+      "sourceName": "立方体.005",
+      "nameZh": "立方体.005",
+      "nameEn": "Part 10",
+      "groupId": "housing",
+      "vector": null,
+      "visible": true,
+      "materialRole": "original",
+      "showLabel": false,
+      "labelOffset": [
+        0,
+        0
+      ]
+    },
+    "10": {
+      "nodeIndex": 10,
+      "sourceName": "柱体.008",
+      "nameZh": "柱体.008",
+      "nameEn": "Part 11",
+      "groupId": "cup",
+      "vector": null,
+      "visible": true,
+      "materialRole": "clay",
+      "showLabel": false,
+      "labelOffset": [
+        0,
+        0
+      ]
+    },
+    "11": {
+      "nodeIndex": 11,
+      "sourceName": "柱体.009",
+      "nameZh": "柱体.009",
+      "nameEn": "Part 12",
+      "groupId": "cup",
+      "vector": null,
+      "visible": true,
+      "materialRole": "clay",
+      "showLabel": false,
+      "labelOffset": [
+        0,
+        0
+      ]
+    },
+    "12": {
+      "nodeIndex": 12,
+      "sourceName": "柱体.010",
+      "nameZh": "柱体.010",
+      "nameEn": "Part 13",
+      "groupId": "outlet",
+      "vector": null,
+      "visible": true,
+      "materialRole": "original",
+      "showLabel": false,
+      "labelOffset": [
+        0,
+        0
+      ]
+    },
+    "13": {
+      "nodeIndex": 13,
+      "sourceName": "立方体.001",
+      "nameZh": "立方体.001",
+      "nameEn": "Part 14",
+      "groupId": "housing",
+      "vector": null,
+      "visible": true,
+      "materialRole": "original",
+      "showLabel": false,
+      "labelOffset": [
+        0,
+        0
+      ]
+    },
+    "14": {
+      "nodeIndex": 14,
+      "sourceName": "立方体.007",
+      "nameZh": "立方体.007",
+      "nameEn": "Part 15",
+      "groupId": "reservoir",
+      "vector": null,
+      "visible": true,
+      "materialRole": "original",
+      "showLabel": false,
+      "labelOffset": [
+        0,
+        0
+      ]
+    },
+    "15": {
+      "nodeIndex": 15,
+      "sourceName": "立方体.010",
+      "nameZh": "立方体.010",
+      "nameEn": "Part 16",
+      "groupId": "reservoir",
+      "vector": null,
+      "visible": true,
+      "materialRole": "original",
+      "showLabel": false,
+      "labelOffset": [
+        0,
+        0
+      ]
+    },
+    "16": {
+      "nodeIndex": 16,
+      "sourceName": "立方体.011",
+      "nameZh": "立方体.011",
+      "nameEn": "Part 17",
+      "groupId": "reservoir",
+      "vector": null,
+      "visible": true,
+      "materialRole": "original",
+      "showLabel": false,
+      "labelOffset": [
+        0,
+        0
+      ]
+    },
+    "17": {
+      "nodeIndex": 17,
+      "sourceName": "立方体.009",
+      "nameZh": "立方体.009",
+      "nameEn": "Part 18",
+      "groupId": "reservoir",
+      "vector": null,
+      "visible": true,
+      "materialRole": "original",
+      "showLabel": false,
+      "labelOffset": [
+        0,
+        0
+      ]
+    },
+    "18": {
+      "nodeIndex": 18,
+      "sourceName": "立方体.002",
+      "nameZh": "立方体.002",
+      "nameEn": "Part 19",
+      "groupId": "reservoir",
+      "vector": null,
+      "visible": true,
+      "materialRole": "original",
+      "showLabel": false,
+      "labelOffset": [
+        0,
+        0
+      ]
+    },
+    "21": {
+      "nodeIndex": 21,
+      "sourceName": "球体",
+      "nameZh": "球体",
+      "nameEn": "Part 22",
+      "groupId": "outlet",
+      "vector": null,
+      "visible": true,
+      "materialRole": "original",
+      "showLabel": false,
+      "labelOffset": [
+        0,
+        0
+      ]
+    },
+    "22": {
+      "nodeIndex": 22,
+      "sourceName": "柱体.005",
+      "nameZh": "柱体.005",
+      "nameEn": "Part 23",
+      "groupId": "controls",
+      "vector": null,
+      "visible": true,
+      "materialRole": "original",
+      "showLabel": false,
+      "labelOffset": [
+        0,
+        0
+      ]
+    },
+    "23": {
+      "nodeIndex": 23,
+      "sourceName": "柱体.006",
+      "nameZh": "柱体.006",
+      "nameEn": "Part 24",
+      "groupId": "controls",
+      "vector": null,
+      "visible": true,
+      "materialRole": "original",
+      "showLabel": false,
+      "labelOffset": [
+        0,
+        0
+      ]
+    },
+    "24": {
+      "nodeIndex": 24,
+      "sourceName": "柱体.011",
+      "nameZh": "柱体.011",
+      "nameEn": "Part 25",
+      "groupId": "controls",
+      "vector": null,
+      "visible": true,
+      "materialRole": "original",
+      "showLabel": false,
+      "labelOffset": [
+        0,
+        0
+      ]
+    },
+    "25": {
+      "nodeIndex": 25,
+      "sourceName": "柱体.012",
+      "nameZh": "柱体.012",
+      "nameEn": "Part 26",
+      "groupId": "controls",
+      "vector": null,
+      "visible": true,
+      "materialRole": "original",
+      "showLabel": false,
+      "labelOffset": [
+        0,
+        0
+      ]
+    },
+    "26": {
+      "nodeIndex": 26,
+      "sourceName": "柱体.013",
+      "nameZh": "柱体.013",
+      "nameEn": "Part 27",
+      "groupId": "controls",
+      "vector": null,
+      "visible": true,
+      "materialRole": "original",
+      "showLabel": false,
+      "labelOffset": [
+        0,
+        0
+      ]
+    },
+    "27": {
+      "nodeIndex": 27,
+      "sourceName": "柱体.014",
+      "nameZh": "柱体.014",
+      "nameEn": "Part 28",
+      "groupId": "controls",
+      "vector": null,
+      "visible": true,
+      "materialRole": "original",
+      "showLabel": false,
+      "labelOffset": [
+        0,
+        0
+      ]
+    },
+    "28": {
+      "nodeIndex": 28,
+      "sourceName": "圆环.002",
+      "nameZh": "圆环.002",
+      "nameEn": "Part 29",
+      "groupId": "controls",
+      "vector": null,
+      "visible": true,
+      "materialRole": "original",
+      "showLabel": false,
+      "labelOffset": [
+        0,
+        0
+      ]
+    },
+    "29": {
+      "nodeIndex": 29,
+      "sourceName": "立方体.017",
+      "nameZh": "立方体.017",
+      "nameEn": "Part 30",
+      "groupId": "reservoir",
+      "vector": null,
+      "visible": true,
+      "materialRole": "original",
+      "showLabel": false,
+      "labelOffset": [
+        0,
+        0
+      ]
+    },
+    "30": {
+      "nodeIndex": 30,
+      "sourceName": "柱体.003",
+      "nameZh": "柱体.003",
+      "nameEn": "Part 31",
+      "groupId": "housing",
+      "vector": null,
+      "visible": true,
+      "materialRole": "original",
+      "showLabel": false,
+      "labelOffset": [
+        0,
+        0
+      ]
+    },
+    "31": {
+      "nodeIndex": 31,
+      "sourceName": "圆环.003",
+      "nameZh": "圆环.003",
+      "nameEn": "Part 32",
+      "groupId": "housing",
+      "vector": null,
+      "visible": true,
+      "materialRole": "original",
+      "showLabel": false,
+      "labelOffset": [
+        0,
+        0
+      ]
+    },
+    "32": {
+      "nodeIndex": 32,
+      "sourceName": "数字30",
+      "nameZh": "数字30",
+      "nameEn": "Part 33",
+      "groupId": "controls",
+      "vector": null,
+      "visible": true,
+      "materialRole": "original",
+      "showLabel": false,
+      "labelOffset": [
+        0,
+        0
+      ]
+    },
+    "33": {
+      "nodeIndex": 33,
+      "sourceName": "摄氏度",
+      "nameZh": "摄氏度",
+      "nameEn": "Part 34",
+      "groupId": "controls",
+      "vector": null,
+      "visible": true,
+      "materialRole": "original",
+      "showLabel": false,
+      "labelOffset": [
+        0,
+        0
+      ]
+    },
+    "34": {
+      "nodeIndex": 34,
+      "sourceName": "茶叶",
+      "nameZh": "茶叶",
+      "nameEn": "Part 35",
+      "groupId": "controls",
+      "vector": null,
+      "visible": true,
+      "materialRole": "original",
+      "showLabel": false,
+      "labelOffset": [
+        0,
+        0
+      ]
+    },
+    "35": {
+      "nodeIndex": 35,
+      "sourceName": "茶叶.001",
+      "nameZh": "茶叶.001",
+      "nameEn": "Part 36",
+      "groupId": "controls",
+      "vector": null,
+      "visible": true,
+      "materialRole": "original",
+      "showLabel": false,
+      "labelOffset": [
+        0,
+        0
+      ]
+    },
+    "36": {
+      "nodeIndex": 36,
+      "sourceName": "茶叶.002",
+      "nameZh": "茶叶.002",
+      "nameEn": "Part 37",
+      "groupId": "controls",
+      "vector": null,
+      "visible": true,
+      "materialRole": "original",
+      "showLabel": false,
+      "labelOffset": [
+        0,
+        0
+      ]
+    },
+    "37": {
+      "nodeIndex": 37,
+      "sourceName": "茶叶.003",
+      "nameZh": "茶叶.003",
+      "nameEn": "Part 38",
+      "groupId": "controls",
+      "vector": null,
+      "visible": true,
+      "materialRole": "original",
+      "showLabel": false,
+      "labelOffset": [
+        0,
+        0
+      ]
+    },
+    "38": {
+      "nodeIndex": 38,
+      "sourceName": "茶叶.004",
+      "nameZh": "茶叶.004",
+      "nameEn": "Part 39",
+      "groupId": "controls",
+      "vector": null,
+      "visible": true,
+      "materialRole": "original",
+      "showLabel": false,
+      "labelOffset": [
+        0,
+        0
+      ]
+    },
+    "39": {
+      "nodeIndex": 39,
+      "sourceName": "茶叶.005",
+      "nameZh": "茶叶.005",
+      "nameEn": "Part 40",
+      "groupId": "controls",
+      "vector": null,
+      "visible": true,
+      "materialRole": "original",
+      "showLabel": false,
+      "labelOffset": [
+        0,
+        0
+      ]
+    }
+  },
+  "layout": {
+    "labels": true,
+    "labelScale": 1,
+    "initialView": "overview",
+    "environment": "studio"
+  },
+  "materialLab": {
+    "target": "cup",
+    "a": {
+      "preset": "clay",
+      "zh": "紫砂",
+      "en": "Yixing clay",
+      "color": "#9d5137",
+      "roughness": 0.84,
+      "metalness": 0,
+      "grain": 0.62,
+      "transmission": 0
+    },
+    "b": {
+      "preset": "steel",
+      "zh": "拉丝钢",
+      "en": "Brushed steel",
+      "color": "#adb0ac",
+      "roughness": 0.34,
+      "metalness": 1,
+      "grain": 0.3,
+      "transmission": 0
+    }
+  },
+  "updatedAt": null
+}

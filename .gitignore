@@ -1,0 +1,15 @@
+node_modules/
+dist/
+deliverables/
+.local/
+.env
+.env.*
+!.env.example
+.npm-cache/
+*.log
+browser-preview/
+验收/
+备份*/
+
+.qa-pages/
+

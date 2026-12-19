@@ -1,0 +1,16 @@
+import {build} from 'esbuild';
+import assert from 'node:assert/strict';
+const b=await build({entryPoints:['src/config.js'],bundle:true,write:false,format:'cjs',platform:'node'}),m={exports:{}};
+new Function('module','exports',b.outputFiles[0].text)(m,m.exports);
+const {createDefaultConfig,validateConfig,safeJSON,responsesCSV,moveGroup}=m.exports;
+const config=createDefaultConfig();assert.equal(Object.keys(config.parts).length,38);
+assert.equal(new Set(Object.keys(config.parts)).size,38);
+assert.throws(()=>validateConfig({...config,version:2}));
+assert.throws(()=>validateConfig({...config,groups:[...config.groups,config.groups[0]]}));
+const changed=structuredClone(config);changed.groups[0].nameZh='测试中文';changed.groups[0].vector=[3,4,5];
+assert.deepEqual(validateConfig(changed).groups[0].vector,[3,4,5]);
+assert.equal(validateConfig(changed).groups[0].nameZh,'测试中文');
+moveGroup(changed,changed.groups[0].id,1);assert.equal(changed.groups[1].id,'grinder');
+assert.ok(!safeJSON('</script><script>alert(1)</script>').includes('<'));
+assert.ok(responsesCSV([{time:'now',a:{preset:'clay'},b:{preset:'steel'},preferred:'a',ratings:{warmth:4,craft:4,tradition:3,premium:4,purchase:3},environment:'studio'}]).includes('"clay","steel","a"'));
+console.log('PASS: 38 unique mesh bindings, config validation, editable names/vectors/order, safe export, CSV.');

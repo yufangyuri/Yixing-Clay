@@ -1,0 +1,24 @@
+import * as T from 'three';
+const gaussian=(x,width)=>Math.exp(-x*x/width);
+function annulus(){const positions=[],uv=[],indices=[],segments=180,bands=6;for(let j=0;j<=bands;j++)for(let i=0;i<=segments;i++){const angle=i/segments*Math.PI*2,r=1+j/bands*.08;positions.push(Math.cos(angle)*r,0,Math.sin(angle)*r);uv.push(i/segments,j/bands);}for(let j=0;j<bands;j++)for(let i=0;i<segments;i++){const a=j*(segments+1)+i,b=a+segments+1;indices.push(a,b,a+1,b,b+1,a+1);}const geometry=new T.BufferGeometry();geometry.setAttribute('position',new T.Float32BufferAttribute(positions,3));geometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geometry.setIndex(indices);return geometry;}
+export class AromaSpace{
+ constructor(scene){this.root=new T.Group();this.root.name='Retained aroma · soft concentric wash';scene.add(this.root);this.root.visible=false;this.parts=[];this.amount=0;this.started=null;this.geometry=annulus();this.rings=[];
+  this.particleGeometry=new T.BufferGeometry();this.particleGeometry.setAttribute('position',new T.BufferAttribute(new Float32Array(630*3),3));const c=document.createElement('canvas');c.width=c.height=32;const ctx=c.getContext('2d'),g=ctx.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,'rgba(255,224,184,1)');g.addColorStop(1,'rgba(195,116,55,0)');ctx.fillStyle=g;ctx.fillRect(0,0,32,32);this.particles=new T.Points(this.particleGeometry,new T.PointsMaterial({color:'#e8b57d',size:.025,map:new T.CanvasTexture(c),transparent:true,depthWrite:false,opacity:.1}));this.particles.frustumCulled=false;this.root.add(this.particles);
+ }
+ setParts(parts){for(const item of this.rings)this.root.remove(item.mesh);this.rings=[];this.parts=[...parts].sort((a,b)=>a.layer-b.layer||(b.closed?.y||0)-(a.closed?.y||0));
+  this.parts.forEach((part,rank)=>{part.obj.updateWorldMatrix(true,true);const box=new T.Box3().setFromObject(part.obj,true),center=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3());part.aromaShape={center:part.obj.worldToLocal(center.clone()),x:size.x*.5,z:size.z*.5,height:size.y};
+   for(let j=0;j<5;j++){const uniforms={uTime:{value:0},uOpacity:{value:0},uRank:{value:rank*.31+j*.7}};
+    const material=new T.ShaderMaterial({uniforms,transparent:true,depthWrite:false,depthTest:true,side:T.DoubleSide,vertexShader:`varying vec2 vUv;uniform float uTime;uniform float uRank;void main(){vUv=uv;vec3 p=position;float a=atan(p.z,p.x);float warp=.025*sin(a*5.+uTime*.36+uRank)+.012*cos(a*9.-uTime*.2);p.xz*=1.+warp;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,fragmentShader:`varying vec2 vUv;uniform float uTime;uniform float uOpacity;uniform float uRank;void main(){float a=vUv.x*6.2831853;float flow=sin(a*4.+uTime*.4+uRank)*.09+sin(a*7.-uTime*.17)*.045;float band=exp(-pow((vUv.y-.5+flow)/.31,2.));float wash=.58+.24*sin(a*3.+uTime*.15+uRank)+.18*sin(a*11.-uTime*.1);float alpha=band*wash*uOpacity;gl_FragColor=vec4(mix(vec3(.765,.455,.216),vec3(.95,.76,.53),band*.45),alpha);}`});
+    const mesh=new T.Mesh(this.geometry,material);mesh.frustumCulled=false;mesh.renderOrder=2;this.root.add(mesh);this.rings.push({mesh,uniforms,part,rank,index:j});
+   }
+  });
+ }
+ frame(time,amount,grain=1,visible=true){this.amount=amount;this.root.visible=visible&&amount>.001;if(!this.root.visible||!this.parts.length){this.started=null;return;}if(this.started===null)this.started=time;this.root.position.set(0,0,0);const phase=(((time-this.started)*.055)%1+1)%1,strength=Math.pow(grain,1.2),positions=this.particleGeometry.attributes.position,centers=[];
+  for(const part of this.parts){part.obj.updateWorldMatrix(true,false);centers.push(part.obj.localToWorld(part.aromaShape.center.clone()));}
+  for(const item of this.rings){const {part,rank,index,mesh,uniforms}=item,shape=part.aromaShape,center=centers[rank],rankPhase=rank/Math.max(1,this.parts.length-1),active=gaussian(rankPhase-phase,.025),travel=((phase*this.parts.length-rank+1)%1+1)%1,radial=1.02+index*.012+amount*.008+active*.006;
+   mesh.position.copy(center);mesh.position.y+=shape.height*(.42-travel*.84)+(index-2)*.012;mesh.scale.set(Math.max(.08,shape.x)*radial,1,Math.max(.08,shape.z)*radial);mesh.rotation.z=Math.sin(time*.2+rank)*.015;uniforms.uTime.value=time*(.15+.85*strength);uniforms.uOpacity.value=amount*(.06+active*.22)*(.08+.92*strength)*(1-index*.09);
+  }
+  for(let i=0;i<positions.count;i++){const rank=i%this.parts.length,shape=this.parts[rank].aromaShape,center=centers[rank],u=i/positions.count,a=u*Math.PI*40+time*.12*strength,r=1.04+.035*Math.sin(i*2.31+time*.1),y=center.y+Math.sin(u*Math.PI*2+time*.12)*shape.height*.4;positions.setXYZ(i,center.x+Math.cos(a)*shape.x*r,y,center.z+Math.sin(a)*shape.z*r);}
+  positions.needsUpdate=true;this.particles.geometry.setDrawRange(0,Math.round(positions.count*strength));this.particles.material.opacity=amount*.16*strength;
+ }
+}

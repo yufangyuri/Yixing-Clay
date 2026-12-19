@@ -1,0 +1,31 @@
+import {capsuleProfile,splitShellSides} from './capsule-geometry.js';
+import * as T from 'three';
+import {teas,membrane,drawLogo} from './tea-system.js';
+export class BrewExperience{
+ constructor(presentation){this.p=presentation;this.s=presentation.s;this.mode='grind';this.step=0;this.tea=0;this.temperature=30;this.xray=0;this.detail=false;this.root=new T.Group();this.root.name='Six tea capsule extraction';this.s.scene.add(this.root);this.root.visible=false;this.prepared=false;this.pods=[];this.removable=new T.Box3Helper(new T.Box3(),0xdbaa73);this.removable.material.transparent=true;this.removable.material.depthTest=false;this.removable.renderOrder=8;this.removable.visible=false;this.s.scene.add(this.removable);}
+ makePod(index,pierced=false){
+  const tea=teas[index],part=this.p.capsule?.parts.find(p=>p.name==='胶囊壳');if(!part)return null;const root=new T.Group(),shell=part.obj.clone(true);shell.position.copy(part.closed);
+  shell.traverse(o=>{if(o.isMesh){o.geometry=splitShellSides(o.geometry);for(const group of o.geometry.groups)group.materialIndex=0;o.material=new T.MeshStandardMaterial({color:tea.color,metalness:0,roughness:.82,envMapIntensity:.25});o.castShadow=true;}});root.add(shell);root.updateMatrixWorld(true);
+  const profile=capsuleProfile(shell,root),box=profile.box,center=profile.center,size=box.getSize(new T.Vector3()),topRadius=profile.topRadius*1.04,bottomRadius=profile.bottomRadius,texture=this.p.teaTextures.get(tea.id);
+  const top=membrane(topRadius,texture,pierced),bottom=membrane(bottomRadius,texture,pierced);top.position.set(center.x,box.max.y+.006,center.z);bottom.position.set(center.x,box.min.y-.006,center.z);root.add(top,bottom);
+  if(pierced)for(const [y,radius]of [[box.max.y+.007,topRadius],[box.min.y-.007,bottomRadius]])for(let i=0;i<3;i++){const a=i*Math.PI*2/3,plug=new T.Mesh(new T.CircleGeometry(radius*.105,20),new T.MeshBasicMaterial({color:'#172018',side:T.DoubleSide}));plug.rotation.x=-Math.PI/2;plug.position.set(center.x+Math.cos(a)*radius*.35,y,center.z+Math.sin(a)*radius*.35);root.add(plug);}
+  const holder=new T.Group();holder.add(root);root.position.copy(center).multiplyScalar(-1);holder.scale.setScalar(.96/(topRadius*2));holder.userData={tea:index,pierced,topRadius,bottomRadius,sealed:true};return holder;
+ }
+ prepare(){if(!this.p.capsule||this.prepared)return;this.prepared=true;this.makeGallery();this.prepareTemperature();}
+ makeGallery(){for(const p of this.pods)this.root.remove(p);this.pods=[];for(let i=0;i<6;i++){const pod=this.makePod(i,i===this.tea);pod.position.set(2.8,this.s.baseHeight*.5+2.15-i*.87,i===this.tea ? .48 : 0);this.root.add(pod);this.pods.push(pod);}}
+ setMode(mode){this.mode=mode;this.detail=false;this.update();}
+ focusDisplay(){if(!this.display)return;const target=this.display.getWorldPosition(new T.Vector3()),dir=new T.Vector3(1,.12,.26).normalize();this.s.moveCamera(target.clone().addScaledVector(dir,1.05),target,true);}
+ setTea(index){this.tea=index;this.temperature=teas[index].temperature;if(this.prepared)this.makeGallery();this.p.setTea(index);this.paintTemperature();this.update();}
+ setStep(step){this.step=step;this.update();}
+ prepareTemperature(){const digit=[...this.s.parts.values()].find(p=>p.sourceName==='数字30');if(!digit)return;this.digit=digit;const box=new T.Box3().setFromObject(digit.obj),center=this.s.flat.worldToLocal(box.getCenter(new T.Vector3())),size=box.getSize(new T.Vector3()).divideScalar(this.s.scale),width=Math.max(.24,size.z*1.6),height=Math.max(.16,size.y*1.3);this.displayCanvas=document.createElement('canvas');this.displayCanvas.width=512;this.displayCanvas.height=256;this.displayTexture=new T.CanvasTexture(this.displayCanvas);this.displayTexture.colorSpace=T.SRGBColorSpace;this.display=new T.Mesh(new T.PlaneGeometry(width,height),new T.MeshBasicMaterial({map:this.displayTexture,toneMapped:false,side:T.DoubleSide,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}));this.display.name='Adjustable temperature display';this.display.position.copy(center);this.display.position.x+=.012;this.display.rotation.y=Math.PI/2;this.s.flat.add(this.display);this.paintTemperature();}
+ paintTemperature(){if(!this.displayCanvas)return;const c=this.displayCanvas.getContext('2d');c.clearRect(0,0,512,256);c.fillStyle='#151b1c';c.fillRect(0,0,512,256);c.fillStyle='#d4eee5';c.font='500 150px "Inter Numerals", monospace' ;c.textAlign='center';c.textBaseline='middle';c.fillText(this.temperature+'°C',256,135);this.displayTexture.needsUpdate=true;}
+ setTemperature(value){this.temperature=Math.max(30,Math.min(100,Math.round(value)));this.paintTemperature();}
+ update(){const active=this.p.mode==='process';this.root.visible=active&&this.mode==='capsule'&&!this.detail;if(this.display)this.display.visible=active&&!this.detail;
+  if(!active)return;for(const part of this.s.parts.values()){if(part.sourceName==='数字30'||part.sourceName==='摄氏度')part.obj.visible=false;if(part.id==='0'){part.obj.visible=this.mode==='grind'&&!this.detail;part.obj.position.copy(part.base);if(this.mode==='grind'&&this.step===0)part.obj.position.y+=.4/this.s.scale;}}
+  if(this.detail&&this.p.capsule){for(const part of this.s.parts.values())part.obj.visible=false;this.p.capsule.root.visible=true;}
+ }
+ bounds(){if(this.detail&&this.p.capsule)return this.p.capsuleBounds();const box=this.s.mainBounds?.clone()||this.p.mainBounds.clone();if(this.mode==='capsule')box.union(new T.Box3(new T.Vector3(2.1,this.s.baseHeight*.5-3,-.7),new T.Vector3(3.5,this.s.baseHeight*.5+2.8,.8)));return box;}
+ frame(time){const active=this.p.mode==='process';this.root.visible=active&&this.mode==='capsule'&&!this.detail;this.removable.visible=active&&this.mode==='grind'&&this.step===0;if(!active)return;for(let i=0;i<this.pods.length;i++)this.pods[i].rotation.y=time*.22+i*.4;
+  this.update();if(this.removable.visible){const p=this.s.parts.get('0');if(p)this.removable.box.setFromObject(p.obj);this.removable.material.opacity=.4+.4*Math.sin(time*2)**2;}const group=this.s.parts.get(this.mode==='grind'?'0':'1');if(group&&this.step===0&&this.mode==='grind'){group.obj.position.y+=Math.sin(time*2)*.018/this.s.scale;}if(this.xray>.001){for(const part of this.s.parts.values()){if(part.obj.visible&&['housing','reservoir'].includes(part.groupId))for(const mesh of part.meshes)this.p.fade(mesh,1-this.xray*.72);}}
+ }
+}
