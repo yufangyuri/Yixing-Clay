@@ -164,3 +164,16 @@
  #stage:is([data-section="story"],[data-section="story-visual"]) .brand-story-panel>p,#stage:is([data-section="story"],[data-section="story-visual"]) .brand-words,#stage:is([data-section="story"],[data-section="story-visual"]) .story-chapter-nav,#stage:is([data-section="story"],[data-section="story-visual"]) .brand-story-panel>.eyebrow{display:none}
  .atlas-breath{top:78px;right:12px;width:155px}.atlas-diffusion{bottom:68px;right:12px;width:155px}.atlas-porosity{bottom:68px;left:12px;width:130px}
 }
+/* Lightweight first paint, shown before interactive model loading. */
+.load-state:has(.loading-preview){display:block;background:radial-gradient(ellipse at 62% 45%,#303b31,#172019 72%);overflow:hidden}
+.loading-preview{position:absolute;right:0;top:0;width:83%;height:100%;object-fit:contain;pointer-events:none}
+.loading-copy{position:absolute;left:5%;top:22%;max-width:38%;text-align:left;color:#ddd6c5}
+.loading-copy>span,.public-shell>span{font:12px Inter,"Segoe UI",sans-serif;letter-spacing:.14em;color:#b9ad92}
+.loading-copy h2{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:clamp(28px,4vw,58px);font-weight:400;line-height:1.4;margin:28px 0}
+.loading-copy p{font:14px "PingFang SC","Microsoft YaHei",sans-serif!important;line-height:1.8}
+.loading-copy .loading-line{margin:25px 0;width:180px}
+.public-shell{height:100dvh;min-height:500px;padding:8vh 6vw;position:relative;overflow:hidden;background:radial-gradient(ellipse at 62% 45%,#303b31,#172019 72%);color:#ddd6c5;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+.public-shell h1{font-size:clamp(28px,4vw,58px);font-weight:400;position:relative;z-index:1;margin:42px 0}
+.public-shell img{position:absolute;width:80%;height:100%;right:0;top:0;object-fit:contain}
+.public-shell p{font-size:14px;position:relative;z-index:1}
+@media(max-width:760px){.loading-preview{width:100%;height:70%;top:0}.loading-copy{top:auto;bottom:8%;left:7%;max-width:86%}.loading-copy h2{font-size:28px;margin:12px 0}.public-shell img{width:100%;height:65%;top:5%}.public-shell h1{margin-top:55vh;font-size:26px}.public-shell{padding:5vh 7vw}}

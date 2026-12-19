@@ -1,6 +1,8 @@
-export function createScrollStory({ids,onChapter,onProgress,canvas}){
+export function createScrollStory({ids,onChapter,onProgress,canvas,initialId=null}){
  document.body.classList.add('scroll-story');const stage=document.querySelector('#stage'),runway=document.createElement('div');runway.id='narrative-runway';stage.before(runway);runway.append(stage);const track=document.createElement('div');track.id='narrative-track';track.setAttribute('aria-hidden','true');runway.append(track);track.style.height=`${(ids.length-1)*100}dvh`;
+ const initialIndex=ids.indexOf(initialId);if(initialIndex>0)scrollTo({top:initialIndex*innerHeight,behavior:'instant'});
  let last=-1,pending=false;const update=()=>{pending=false;const unit=innerHeight,progress=Math.max(0,Math.min(ids.length-1,scrollY/unit)),index=Math.min(ids.length-1,Math.floor(progress+.001)),fraction=Math.max(0,Math.min(1,progress-index));if(index!==last){last=index;onChapter(ids[index]);}onProgress(ids[index],fraction,progress/(ids.length-1));const bar=document.querySelector('#story-progress');if(bar)bar.innerHTML=`<span>${String(index+1).padStart(2,'0')} / ${String(ids.length).padStart(2,'0')}</span><i style="--progress:${progress/(ids.length-1)}"></i><span>${index===0?'向下滚动 · SCROLL TO DISCOVER':'滚动浏览 · 拖拽旋转'}</span>`;};
  addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(update);}},{passive:true});addEventListener('resize',update);canvas.addEventListener('wheel',e=>{if(!e.ctrlKey)e.stopImmediatePropagation();},{capture:true,passive:true});requestAnimationFrame(update);
  return {go(id){const index=ids.indexOf(id);if(index>=0)scrollTo({top:index*innerHeight+(id==='structure'?innerHeight*.55:0),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});}};
 }
+

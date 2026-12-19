@@ -9,7 +9,7 @@ let initialConfig=module.exports.createDefaultConfig();try{initialConfig=module.
 const result=reconcileModel(await fs.readFile('assets/brewer.glb'),initialConfig),config=module.exports.validateConfig(result.config),safe=module.exports.safeJSON,hash=await digest(result.bytes);config.modelFingerprint=hash;
 await fs.writeFile('dist/assets/brewer.glb',result.bytes);
 const resources={};for(const kind of ['exploded','capsule']){const bytes=await fs.readFile(`assets/${kind}.glb`),info=inspectGLB(bytes),resourceHash=await digest(bytes);await fs.copyFile(`assets/${kind}.glb`,`dist/assets/${kind}.glb`);resources[kind]={url:`/assets/${kind}.glb?v=${resourceHash.slice(0,12)}`,hash:resourceHash,name:kind==='exploded'?'源文件爆炸效果.glb2.glb':'锁香舱和胶囊.glb',meshNodes:info.nodes.length,images:info.images,materials:info.materials,bytes:bytes.length};}
-await fs.cp('assets/fonts','dist/assets/fonts',{recursive:true});await fs.cp('assets/tea','dist/assets/tea',{recursive:true});await fs.copyFile('assets/brand-logo.svg','dist/assets/brand-logo.svg');try{await fs.cp('assets/story','dist/assets/story',{recursive:true});}catch(e){if(e.code!=='ENOENT')throw e;}await fs.writeFile('dist/presentation.json',JSON.stringify(resources));
+await fs.cp('assets/preview','dist/assets/preview',{recursive:true});await fs.cp('assets/fonts','dist/assets/fonts',{recursive:true});await fs.cp('assets/tea','dist/assets/tea',{recursive:true});await fs.copyFile('assets/brand-logo.svg','dist/assets/brand-logo.svg');try{await fs.cp('assets/story','dist/assets/story',{recursive:true});}catch(e){if(e.code!=='ENOENT')throw e;}await fs.writeFile('dist/presentation.json',JSON.stringify(resources));
 await fs.writeFile('dist/default-project.json',JSON.stringify({config,model:{hash,url:`/api/assets/${hash}.glb`,name:'完整模型_材质已打包副本.glb',...result.inventory},resources,changes:result.changes}));
 await build({entryPoints:['src/config.js'],bundle:true,outfile:'dist/config.mjs',format:'esm',platform:'node'});
 const runtime=await fs.readFile('dist/app.js','utf8'),css=await fs.readFile('app.css','utf8'),model=Buffer.from(result.bytes).toString('base64');
@@ -21,3 +21,4 @@ if(process.argv.includes('--standalone'))for(const mode of ['client','editor']){
  if(mode==='client')await fs.writeFile('dist/Yixing_Product_Client.html',html);
 }
 console.log('Built dist: real model + bundled, self-contained runtime.');
+

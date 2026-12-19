@@ -20,7 +20,8 @@ export class ProductScene{
   this.renderer.domElement.addEventListener('pointermove',e=>{if(e.buttons)return;const hit=this.pick(e);host.style.cursor=hit?'pointer':'grab';this.onHover?.(hit,e);});
   this.resize();this.animate();
  }
- async load(buffer){
+ primeFrame(){this.wrapper=new THREE.Group();this.flat=new THREE.Group();this.wrapper.add(this.flat);this.scene.add(this.wrapper);this.baseHeight=4.4;this.modelSize=new THREE.Vector3(2.5,4.4,2);this.scale=1;this.placeholderBounds=new THREE.Box3(new THREE.Vector3(-1.25,0,-1),new THREE.Vector3(1.25,4.4,1));this.defaultTarget=new THREE.Vector3(0,2.2,0);this.setEnvironment('studio');this.home(false);}
+ async load(buffer){this.placeholderBounds=null;
   this.buffer=buffer;const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);const gltf=await loader.parseAsync(buffer,'');
   if(this.wrapper){this.scene.remove(this.wrapper);for(const p of this.parts.values())p.meshes.forEach(m=>{m.geometry.dispose();});this.parts.clear();}
   const imported=gltf.scene;imported.updateMatrixWorld(true);const candidates=[];
@@ -46,7 +47,7 @@ export class ProductScene{
   this.wrapper?.updateMatrixWorld(true);this.presentation?.update();this.onUpdate?.();
  }
  setSelected(groupId,partId=null){this.selected=groupId;this.selectedPart=partId;if(this.presentation)this.presentation.selectedExternal=null;this.applyMaterials();this.presentation?.updateOutline();}
- getBounds(groupId,partId=null){const alternate=this.presentation?.getBounds(groupId,partId);if(alternate&&!alternate.isEmpty())return alternate;const box=new THREE.Box3();for(const [id,p]of this.parts){if(!p.obj.visible)continue;if(partId!==null?id!==String(partId):groupId&&p.groupId!==groupId)continue;box.union(new THREE.Box3().setFromObject(p.obj));}return box;}
+ getBounds(groupId,partId=null){const alternate=this.presentation?.getBounds(groupId,partId);if(alternate&&!alternate.isEmpty())return alternate;const box=new THREE.Box3();for(const [id,p]of this.parts){if(!p.obj.visible)continue;if(partId!==null?id!==String(partId):groupId&&p.groupId!==groupId)continue;box.union(new THREE.Box3().setFromObject(p.obj));}return box.isEmpty()&&this.placeholderBounds?this.placeholderBounds.clone():box;}
  anchor(groupId){const box=this.getBounds(groupId);return box.isEmpty()?null:box.getCenter(new THREE.Vector3());}
  project(vector){const r=this.host.getBoundingClientRect(),p=vector.clone().project(this.camera);return {x:(p.x*.5+.5)*r.width,y:(-.5*p.y+.5)*r.height,z:p.z};}
  home(animate=true){if(!this.defaultTarget)return;const box=this.getBounds();if(box.isEmpty())return;const target=box.getCenter(new THREE.Vector3()),aspect=(this.compare?this.host.clientWidth/2:this.host.clientWidth)/this.host.clientHeight,dir=(this.mode.startsWith('story')&&this.mode!=='story-digital'?new THREE.Vector3(.05,.08,1):new THREE.Vector3(.68,.38,.84)).normalize(),right=new THREE.Vector3().crossVectors(new THREE.Vector3(0,1,0),dir).normalize(),up=new THREE.Vector3().crossVectors(dir,right).normalize(),tanY=Math.tan(THREE.MathUtils.degToRad(this.camera.fov/2)),tanX=tanY*Math.max(.1,aspect);let d=1;
@@ -74,3 +75,4 @@ export class ProductScene{
  capture(){return this.renderer.domElement.toDataURL('image/png');}
  animate(){this.animation=requestAnimationFrame(()=>this.animate());this.controls.update();this.presentation?.frame(performance.now()/1000);if(this.compare&&this.mode==='materials'){const w=this.host.clientWidth,h=this.host.clientHeight;this.renderer.setScissorTest(true);this.applyMaterials('a');this.renderer.setViewport(0,0,w/2,h);this.renderer.setScissor(0,0,w/2,h);this.renderer.render(this.scene,this.camera);this.applyMaterials('b');this.renderer.setViewport(w/2,0,w/2,h);this.renderer.setScissor(w/2,0,w/2,h);this.renderer.render(this.scene,this.camera);this.renderer.setScissorTest(false);this.renderer.setViewport(0,0,w,h);}else this.renderer.render(this.scene,this.camera);this.onFrame?.();}
 }
+
