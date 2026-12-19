@@ -89,5 +89,3 @@ export class ProductPresentation{
  capsuleBounds(){const box=new T.Box3();if(!this.capsule)return box;for(const p of this.capsule.parts){const current=p.obj.position.clone();p.obj.position.copy(p.closed);p.obj.position.y+=[2.7,1.8,.3,-.6,-2.2][p.layer];p.obj.updateMatrixWorld(true);box.union(new T.Box3().setFromObject(p.obj));p.obj.position.copy(current);p.obj.updateMatrixWorld(true);}return box;}
  frame(time){this.time=time;this.brand?.frame(time);this.brew?.frame(time);this.film?.frame(time);const materialScene=this.mode==='materials'||(this.mode==='process'&&this.brew.detail)||(this.mode==='story-digital'&&this.digitalView==='aroma');this.aromaSpace.frame(time,this.xrayAmount,Number(this.config.materialLab[this.s.labSlot||'a'].grain)||0,materialScene);}
 }
-
-

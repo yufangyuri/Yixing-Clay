@@ -75,4 +75,3 @@ export class ProductScene{
  capture(){return this.renderer.domElement.toDataURL('image/png');}
  animate(){this.animation=requestAnimationFrame(()=>this.animate());this.controls.update();this.presentation?.frame(performance.now()/1000);if(this.compare&&this.mode==='materials'){const w=this.host.clientWidth,h=this.host.clientHeight;this.renderer.setScissorTest(true);this.applyMaterials('a');this.renderer.setViewport(0,0,w/2,h);this.renderer.setScissor(0,0,w/2,h);this.renderer.render(this.scene,this.camera);this.applyMaterials('b');this.renderer.setViewport(w/2,0,w/2,h);this.renderer.setScissor(w/2,0,w/2,h);this.renderer.render(this.scene,this.camera);this.renderer.setScissorTest(false);this.renderer.setViewport(0,0,w,h);}else this.renderer.render(this.scene,this.camera);this.onFrame?.();}
 }
-

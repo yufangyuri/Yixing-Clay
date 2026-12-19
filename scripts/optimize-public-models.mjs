@@ -29,6 +29,3 @@ for(const kind of ['brewer','exploded','capsule']){
  const result={kind,before:original.length,after:output.length,nodes:actual.length};stats.push(result);console.log(JSON.stringify(result));
 }
 snapshot.resources=manifest;await fs.writeFile(path.join(root,'presentation.json'),JSON.stringify(manifest));await fs.writeFile(path.join(root,'default-project.json'),JSON.stringify(snapshot));await fs.writeFile(path.join(root,'performance-report.json'),JSON.stringify({models:stats},null,2));
-
-
-

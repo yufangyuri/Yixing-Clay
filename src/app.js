@@ -189,11 +189,8 @@ async function start(){try{let snapshot;resourceManifest=window.__YIXING_ASSETS_
  const firstChapter=new URL(location.href).searchParams.get('chapter');modelDeferred=Boolean(window.__YIXING_PUBLIC_STATIC__)&&['story','story-visual','story-identities'].includes(firstChapter);if(modelDeferred){scene.primeFrame();state.loaded=true;$('#load-state')?.remove();}else{
  if(window.__YIXING_GLB__){const binary=atob(window.__YIXING_GLB__),bytes=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);modelBuffer=bytes.buffer;}else if(backend.connected){modelBuffer=await backend.model(snapshot.model.url);}else{const response=await fetch('./assets/brewer.glb');if(!response.ok)throw Error('模型文件加载失败 / Model could not be loaded');modelBuffer=await response.arrayBuffer();}
  await scene.load(modelBuffer);}
- scene.presentation=new ProductPresentation(scene,resourceManifest,readResource,presentationEvent);scene.presentation.update();scene.onExternalPick=selectExternal;renderHUD();
+ scene.presentation=new ProductPresentation(scene,resourceManifest,readResource,presentationEvent);scene.presentation.setMode(state.section);scene.presentation.update();scene.onExternalPick=selectExternal;renderHUD();
  window.__YIXING_APP__={get config(){return clone(config);},get state(){return {...state,responses:clone(state.responses)};},get scene(){return scene;},setSection,setExplosion,selectGroup,exportHTML,get backend(){return {connected:backend.connected,authorized:backend.authorized,revision:backend.revision,dirty:backend.dirty};},get partCount(){return scene.parts.size;},assemblyError(){return Math.max(...[...scene.parts.values()].map(p=>p.obj.position.distanceTo(p.base)));}};
  if(adminRoute){setSection('structure');openEditor();}else if(!canEdit){const chapter=new URL(location.href).searchParams.get('chapter');enableScrollStory(storyChapters.some(c=>c.id===chapter)?chapter:null);}
  }catch(error){console.error(error);document.body.dataset.modelError='true';if($('#load-state'))$('#load-state').innerHTML=`<h2>模型暂时无法显示</h2><p>${escape(error.message)}</p><button onclick="location.reload()">重新加载 / Retry</button>`;}}
 renderNav();start();
-
-
-

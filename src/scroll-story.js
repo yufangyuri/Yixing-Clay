@@ -5,4 +5,3 @@ export function createScrollStory({ids,onChapter,onProgress,canvas,initialId=nul
  addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(update);}},{passive:true});addEventListener('resize',update);canvas.addEventListener('wheel',e=>{if(!e.ctrlKey)e.stopImmediatePropagation();},{capture:true,passive:true});requestAnimationFrame(update);
  return {go(id){const index=ids.indexOf(id);if(index>=0)scrollTo({top:index*innerHeight+(id==='structure'?innerHeight*.55:0),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});}};
 }
-

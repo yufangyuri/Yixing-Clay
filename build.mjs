@@ -21,4 +21,3 @@ if(process.argv.includes('--standalone'))for(const mode of ['client','editor']){
  if(mode==='client')await fs.writeFile('dist/Yixing_Product_Client.html',html);
 }
 console.log('Built dist: real model + bundled, self-contained runtime.');
-

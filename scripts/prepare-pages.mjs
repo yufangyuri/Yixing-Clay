@@ -20,5 +20,3 @@ const shell='<div class="public-shell"><span>YIXING · CLAY / PRECISION / RITUAL
 html=html.replace('<div id="app"></div>','<div id="app">'+shell+'</div>').replace('</head>','<link rel="preload" as="image" href="./assets/preview/brewer.webp"></head>');
 await fs.writeFile(file,html);await fs.writeFile(path.join(root,'.nojekyll'),'');
 console.log('Public Pages build ready: embedded public configuration; relative model URLs; no backend API required.');
-
-
